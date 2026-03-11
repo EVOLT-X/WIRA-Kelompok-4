@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ramadhan 1447H — Jadwal & Acara</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel+Decorative:wght@700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+<style>
+  :root{--gold:#E8C4F0;--gold-light:#C9A0DC;--gold-pale:#1a0a2e;--crimson:#7B4FA6;--crimson-dark:#0d0820;--teal:#4A90D9;--teal-light:#7EC8E3;--cream:#080818;--ink:#E8E0F0;--pattern-bg:#0a0520;}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:linear-gradient(135deg,#080818 0%,#0d0530 40%,#080818 100%);background-attachment:fixed;color:var(--ink);font-family:'Lato',sans-serif;overflow-x:hidden;}
+  
+  /* Galaxy nebula blobs */
+  .hero-bg::after{content:'';position:absolute;inset:0;background:
+    radial-gradient(ellipse at 80% 20%,rgba(123,79,166,0.35) 0%,transparent 50%),
+    radial-gradient(ellipse at 10% 80%,rgba(74,144,217,0.25) 0%,transparent 45%),
+    radial-gradient(ellipse at 60% 70%,rgba(180,100,220,0.2) 0%,transparent 40%),
+    radial-gradient(ellipse at 30% 30%,rgba(100,60,200,0.3) 0%,transparent 35%);
+    z-index:0;}
+/* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(5,2,20,0.92);backdrop-filter:blur(16px);display:flex;align-items:center;justify-content:space-between;padding:0 32px;height:58px;border-bottom:1px solid rgba(201,160,220,0.2);}
+  .nav-brand{font-family:'Amiri',serif;font-size:1.3rem;color:#C9A0DC;text-decoration:none;letter-spacing:2px;text-shadow:0 0 20px rgba(201,160,220,0.5);}
+  .nav-links{display:flex;gap:28px;list-style:none;}
+  .nav-links a{font-family:'Lato',sans-serif;font-size:0.75rem;letter-spacing:3px;text-transform:uppercase;color:rgba(255,243,204,0.7);text-decoration:none;transition:color 0.2s;}
+  .nav-links a:hover{color:#C9A0DC;}
+  /* HERO */
+  .hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;padding:60px 24px 80px;}
+  .hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 20% 50%,#1a0050 0%,#0d0030 30%,#000010 70%,#000005 100%);z-index:0;}
+  .hero-pattern{position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Ccircle cx='20' cy='30' r='1' fill='white' opacity='0.8'/%3E%3Ccircle cx='80' cy='10' r='0.8' fill='white' opacity='0.6'/%3E%3Ccircle cx='150' cy='50' r='1.2' fill='%23c9a0dc' opacity='0.9'/%3E%3Ccircle cx='40' cy='90' r='0.7' fill='white' opacity='0.5'/%3E%3Ccircle cx='120' cy='80' r='1' fill='%237ec8e3' opacity='0.8'/%3E%3Ccircle cx='170' cy='20' r='0.9' fill='white' opacity='0.7'/%3E%3Ccircle cx='60' cy='150' r='1.1' fill='%23c9a0dc' opacity='0.6'/%3E%3Ccircle cx='190' cy='130' r='0.8' fill='white' opacity='0.9'/%3E%3Ccircle cx='100' cy='170' r='1' fill='%237ec8e3' opacity='0.7'/%3E%3Ccircle cx='10' cy='180' r='0.6' fill='white' opacity='0.5'/%3E%3Ccircle cx='140' cy='140' r='1.3' fill='white' opacity='0.8'/%3E%3Ccircle cx='30' cy='60' r='0.5' fill='%23e8c4f0' opacity='0.9'/%3E%3Ccircle cx='170' cy='170' r='0.7' fill='white' opacity='0.4'/%3E%3Ccircle cx='90' cy='40' r='0.9' fill='%23c9a0dc' opacity='0.7'/%3E%3C/svg%3E");z-index:1;}
+  .moon-deco{position:absolute;top:-60px;right:-60px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle at 35% 40%,#C9A0DC 0%,#7B4FA6 50%,transparent 70%);opacity:0.25;z-index:2;animation:moonFloat 8s ease-in-out infinite;}
+  .star-deco{position:absolute;z-index:2;color:var(--gold);opacity:0.4;animation:twinkle 3s ease-in-out infinite;font-size:12px;}
+  @keyframes twinkle{0%,100%{opacity:0.2;transform:scale(1);}50%{opacity:0.7;transform:scale(1.3);}}
+  @keyframes moonFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-20px);}}
+  .hero-content{position:relative;z-index:3;max-width:700px;}
+  .arabic-title{font-family:'Amiri',serif;font-size:clamp(2.8rem,8vw,5.5rem);color:var(--gold-light);text-shadow:0 0 60px rgba(201,160,220,0.8),0 0 120px rgba(123,79,166,0.5);letter-spacing:4px;line-height:1.1;animation:fadeUp 1s ease both;}
+  .hero-subtitle{font-family:'Cinzel Decorative',serif;font-size:clamp(0.7rem,2vw,1rem);color:var(--gold);letter-spacing:6px;text-transform:uppercase;margin-top:12px;opacity:0.9;animation:fadeUp 1s 0.2s ease both;}
+  .hero-divider{margin:28px auto;width:180px;height:2px;background:linear-gradient(90deg,transparent,#C9A0DC,#7EC8E3,transparent);animation:fadeUp 1s 0.3s ease both;}
+  .hero-desc{font-size:1.05rem;color:rgba(255,243,204,0.85);line-height:1.8;font-weight:300;animation:fadeUp 1s 0.4s ease both;}
+  .scroll-cta{margin-top:40px;display:inline-block;padding:14px 40px;border:1.5px solid #C9A0DC;color:#C9A0DC;font-family:'Cinzel Decorative',serif;font-size:0.75rem;letter-spacing:4px;text-decoration:none;text-transform:uppercase;transition:all 0.3s;animation:fadeUp 1s 0.6s ease both;position:relative;overflow:hidden;}
+  .scroll-cta::before{content:'';position:absolute;inset:0;background:var(--gold);transform:translateX(-100%);transition:transform 0.3s ease;z-index:-1;}
+  .scroll-cta:hover{color:#fff;}
+  .scroll-cta:hover::before{transform:translateX(0);}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+  /* COUNTDOWN STRIP */
+  .countdown-strip{background:linear-gradient(135deg,#1a0050 0%,#2d0080 40%,#0a2060 100%);padding:28px 24px;text-align:center;}
+  .countdown-label{font-family:'Cinzel Decorative',serif;font-size:0.7rem;letter-spacing:5px;color:rgba(255,255,255,0.7);text-transform:uppercase;margin-bottom:14px;}
+  .countdown-boxes{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;}
+  .count-box{text-align:center;min-width:72px;}
+  .count-num{font-family:'Amiri',serif;font-size:2.6rem;color:#fff;font-weight:700;line-height:1;text-shadow:0 2px 12px rgba(0,0,0,0.3);}
+  .count-unit{font-size:0.65rem;letter-spacing:3px;color:rgba(255,255,255,0.6);text-transform:uppercase;margin-top:4px;}
+  .count-sep{font-family:'Amiri',serif;font-size:2.2rem;color:rgba(255,255,255,0.4);align-self:center;padding-bottom:14px;}
+  /* SECTION */
+  .section{padding:80px 24px;max-width:1100px;margin:0 auto;}
+  .section-header{text-align:center;margin-bottom:60px;}
+  .section-tag{font-family:'Cinzel Decorative',serif;font-size:0.65rem;letter-spacing:6px;color:#7EC8E3;text-transform:uppercase;display:block;margin-bottom:12px;}
+  .section-title{font-family:'Amiri',serif;font-size:clamp(2rem,5vw,3rem);color:#E8C4F0;font-weight:700;text-shadow:0 0 20px rgba(201,160,220,0.4);}
+  .section-rule{margin:18px auto 0;width:80px;height:3px;background:linear-gradient(90deg,#C9A0DC,#7EC8E3);border-radius:2px;}
+  
+  /* PRAYER BAND */
+  .prayer-band{background:linear-gradient(180deg,#0a0520 0%,#0d0a35 50%,#080818 100%);padding:70px 24px;text-align:center;position:relative;overflow:hidden;}
+  .prayer-band .section-title{color:#E8C4F0;text-shadow:0 0 30px rgba(201,160,220,0.6);}
+  .prayer-band .section-tag{color:#7EC8E3;opacity:0.85;}
+  .prayer-band .section-rule{background:linear-gradient(90deg,#C9A0DC,#7EC8E3,transparent);}
+  .prayer-grid{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;max-width:760px;margin:0 auto;}
+  .prayer-card{flex:1 1 95px;min-width:95px;max-width:120px;background:rgba(30,10,80,0.5);border:1px solid rgba(201,160,220,0.2);border-radius:8px;padding:18px 10px;transition:all 0.25s;text-align:center;backdrop-filter:blur(4px);}
+  .prayer-card:hover{background:rgba(123,79,166,0.3);border-color:#C9A0DC;transform:translateY(-4px);box-shadow:0 8px 24px rgba(201,160,220,0.2);}
+  .prayer-card.active-prayer{background:linear-gradient(135deg,rgba(123,79,166,0.4),rgba(74,144,217,0.3));border-color:#C9A0DC;box-shadow:0 0 20px rgba(201,160,220,0.3);}
+  .prayer-name{font-family:'Cinzel Decorative',serif;font-size:0.55rem;letter-spacing:2px;color:#7EC8E3;text-transform:uppercase;display:block;margin-bottom:8px;}
+  .prayer-time-val{font-family:'Amiri',serif;font-size:1.5rem;color:#fff;font-weight:700;}
+  /* CITY SEARCH */
+  .city-search-wrap{position:relative;display:inline-block;width:100%;max-width:360px;text-align:left;}
+  .city-input{width:100%;background:rgba(30,10,80,0.4);border:1.5px solid rgba(201,160,220,0.35);color:#fff;font-family:'Lato',sans-serif;font-size:0.9rem;padding:12px 20px;border-radius:6px;outline:none;cursor:text;transition:border-color 0.2s;}
+  .city-input:focus{border-color:#C9A0DC;box-shadow:0 0 12px rgba(201,160,220,0.2);}
+  .city-input::placeholder{color:rgba(255,255,255,0.4);}
+  .city-dropdown{display:none;position:absolute;top:calc(100% + 6px);left:0;right:0;background:#0d0830;border:1.5px solid rgba(201,160,220,0.25);border-radius:6px;max-height:280px;overflow-y:auto;z-index:500;box-shadow:0 8px 32px rgba(0,0,0,0.8);}
+  .city-dropdown::-webkit-scrollbar{width:5px;}
+  .city-dropdown::-webkit-scrollbar-track{background:rgba(255,255,255,0.05);}
+  .city-dropdown::-webkit-scrollbar-thumb{background:rgba(212,160,23,0.4);border-radius:3px;}
+  .city-group-label{font-family:'Cinzel Decorative',serif;font-size:0.55rem;letter-spacing:3px;color:#7EC8E3;text-transform:uppercase;padding:10px 16px 4px;opacity:0.7;background:rgba(0,0,0,0.3);border-top:1px solid rgba(201,160,220,0.08);}
+  .city-option{padding:9px 16px;color:rgba(255,243,204,0.85);font-size:0.85rem;cursor:pointer;transition:background 0.15s;}
+  .city-option:hover,.city-option.highlighted{background:rgba(123,79,166,0.2);color:#fff;}
+  .city-option.selected{background:rgba(123,79,166,0.3);color:#C9A0DC;}
+  .no-result{padding:14px 16px;color:rgba(255,255,255,0.4);font-size:0.85rem;text-align:center;}
+  /* BUKA / IMSAK COUNTDOWN */
+  .iftar-grid{display:flex;gap:24px;justify-content:center;flex-wrap:wrap;margin-top:40px;}
+  .iftar-card{background:linear-gradient(135deg,rgba(123,79,166,0.2),rgba(74,144,217,0.15));border:1.5px solid rgba(201,160,220,0.3);border-radius:12px;padding:24px 32px;min-width:210px;text-align:center;backdrop-filter:blur(8px);}
+  .iftar-card.imsak-card{background:linear-gradient(135deg,rgba(74,144,217,0.2),rgba(126,200,227,0.15));border-color:rgba(126,200,227,0.3);}
+  .iftar-label{font-family:'Cinzel Decorative',serif;font-size:0.58rem;letter-spacing:4px;color:#C9A0DC;text-transform:uppercase;margin-bottom:10px;}
+  .imsak-card .iftar-label{color:#7EC8E3;}
+  .iftar-timer{font-family:'Amiri',serif;font-size:2.1rem;color:#fff;font-weight:700;letter-spacing:2px;}
+  .iftar-sub{font-size:0.72rem;color:rgba(255,243,204,0.45);margin-top:6px;letter-spacing:1px;}
+  /* HIGHLIGHTS */
+  .highlights-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;}
+  .highlight-card{border-radius:12px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,0.1);transition:transform 0.3s,box-shadow 0.3s;}
+  .highlight-card:hover{transform:translateY(-6px);box-shadow:0 12px 40px rgba(0,0,0,0.15);}
+  .hcard-top{height:120px;display:flex;align-items:center;justify-content:center;font-size:3.5rem;position:relative;overflow:hidden;}
+  .hcard-top::after{content:'';position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cg fill='none' stroke='%23ffffff15' stroke-width='1'%3E%3Cpolygon points='20,2 38,11 38,29 20,38 2,29 2,11'/%3E%3C/g%3E%3C/svg%3E");}
+  .hcard-body{background:rgba(15,8,40,0.95);padding:24px;border-top:1px solid rgba(201,160,220,0.1);}
+  .hcard-title{font-family:'Amiri',serif;font-size:1.3rem;color:#E8C4F0;font-weight:700;margin-bottom:8px;}
+  .hcard-text{font-size:0.875rem;color:rgba(232,224,240,0.6);line-height:1.7;}
+  .hcard-date{margin-top:16px;font-size:0.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;}
+  /* FOOTER */
+  footer{background:linear-gradient(180deg,#0a0520,#050210);border-top:1px solid rgba(201,160,220,0.1);color:rgba(232,224,240,0.5);text-align:center;padding:40px 24px;font-size:0.85rem;letter-spacing:1px;}
+  footer .footer-title{font-family:'Amiri',serif;font-size:1.8rem;color:#C9A0DC;text-shadow:0 0 20px rgba(201,160,220,0.5);margin-bottom:10px;}
+  @media(max-width:600px){.nav-links{display:none;}.event-card{grid-template-columns:70px 1fr;}.event-badge{display:none;}.count-num{font-size:2rem;}.prayer-card{min-width:80px;max-width:100px;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-brand" href="#">رمضان ١٤٤٧</a>
+  <ul class="nav-links">
+    
+    <li><a href="#prayers">Waktu Sholat</a></li>
+    <li><a href="#highlights">Program Spesial</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="moon-deco"></div>
+  <span class="star-deco" style="top:15%;left:8%;animation-delay:0s">✦</span>
+  <span class="star-deco" style="top:22%;left:20%;animation-delay:0.7s;font-size:8px">✦</span>
+  <span class="star-deco" style="top:10%;right:20%;animation-delay:1.2s">✦</span>
+  <span class="star-deco" style="top:35%;right:8%;animation-delay:0.4s;font-size:8px">✦</span>
+  <span class="star-deco" style="bottom:25%;left:12%;animation-delay:1.8s;font-size:10px">✦</span>
+  <span class="star-deco" style="bottom:30%;right:15%;animation-delay:0.9s">✦</span>
+  <div class="hero-content">
+    <div class="arabic-title">رمضان المبارك</div>
+    <div class="hero-subtitle">Ramadhan Mubarak &nbsp;·&nbsp; 1447 Hijriyah</div>
+    <div class="hero-divider"></div>
+    <p class="hero-desc">Sambut bulan penuh berkah bersama kita.<br>Semua acara, jadwal sholat & program spesial — dalam satu halaman.</p>
+    <a href="#prayers" class="scroll-cta">Lihat Jadwal</a>
+  </div>
+</section>
+
+<!-- EID COUNTDOWN -->
+<div class="countdown-strip">
+  <div class="countdown-label">⟡ Hitung Mundur Idul Fitri 1447H · Sabtu 21 Maret 2026 ⟡</div>
+  <div class="countdown-boxes">
+    <div class="count-box"><div class="count-num" id="cd-days">--</div><div class="count-unit">Hari</div></div>
+    <div class="count-sep">:</div>
+    <div class="count-box"><div class="count-num" id="cd-hours">--</div><div class="count-unit">Jam</div></div>
+    <div class="count-sep">:</div>
+    <div class="count-box"><div class="count-num" id="cd-mins">--</div><div class="count-unit">Menit</div></div>
+    <div class="count-sep">:</div>
+    <div class="count-box"><div class="count-num" id="cd-secs">--</div><div class="count-unit">Detik</div></div>
+  </div>
+</div>
+
+
+
+<!-- PRAYER TIMES -->
+<div class="prayer-band" id="prayers">
+  <div class="section-header">
+    <span class="section-tag">⟡ Hari Ini ⟡</span>
+    <h2 class="section-title">Jadwal Sholat</h2>
+    <div class="section-rule"></div>
+  </div>
+
+  <!-- Date display -->
+  <div style="margin-bottom:22px;">
+    <div id="date-display" style="color:#E8C4F0;font-family:'Amiri',serif;font-size:1.35rem;margin-bottom:5px;"></div>
+    <div id="hijri-display" style="color:rgba(201,160,220,0.7);font-size:0.85rem;letter-spacing:2px;margin-bottom:20px;"></div>
+
+    <!-- Searchable city picker -->
+    <div class="city-search-wrap" id="city-wrap">
+      <input class="city-input" id="city-input" type="text" placeholder="🔍 Cari kota di Indonesia..." autocomplete="off" readonly
+        onclick="toggleDropdown()" />
+      <div class="city-dropdown" id="city-dropdown">
+        <div id="city-search-row" style="padding:10px 12px;border-bottom:1px solid rgba(255,255,255,0.07);">
+          <input id="city-search" type="text" placeholder="Ketik nama kota..." autocomplete="off"
+            oninput="filterCities(this.value)"
+            style="width:100%;background:rgba(255,255,255,0.08);border:1px solid rgba(212,160,23,0.3);color:#fff;padding:8px 12px;border-radius:4px;font-size:0.85rem;outline:none;" />
+        </div>
+        <div id="city-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="prayer-loading" style="color:rgba(255,255,255,0.5);font-size:0.9rem;margin:16px 0;display:none;">Memuat jadwal sholat…</div>
+
+  <!-- Prayer cards -->
+  <div class="prayer-grid" id="prayer-grid">
+    <div class="prayer-card" id="pc-imsak"><span class="prayer-name">Imsak</span><span class="prayer-time-val" id="pt-imsak">--:--</span></div>
+    <div class="prayer-card" id="pc-subuh"><span class="prayer-name">Subuh</span><span class="prayer-time-val" id="pt-subuh">--:--</span></div>
+    <div class="prayer-card" id="pc-syuruq"><span class="prayer-name">Syuruq</span><span class="prayer-time-val" id="pt-syuruq">--:--</span></div>
+    <div class="prayer-card" id="pc-dzuhur"><span class="prayer-name">Dzuhur</span><span class="prayer-time-val" id="pt-dzuhur">--:--</span></div>
+    <div class="prayer-card" id="pc-ashar"><span class="prayer-name">Ashar</span><span class="prayer-time-val" id="pt-ashar">--:--</span></div>
+    <div class="prayer-card" id="pc-maghrib"><span class="prayer-name">Maghrib</span><span class="prayer-time-val" id="pt-maghrib">--:--</span></div>
+    <div class="prayer-card" id="pc-isya"><span class="prayer-name">Isya</span><span class="prayer-time-val" id="pt-isya">--:--</span></div>
+  </div>
+
+  <!-- Buka & Imsak countdown -->
+  <div class="iftar-grid">
+    <div class="iftar-card">
+      <div class="iftar-label">🌅 Menuju Buka Puasa</div>
+      <div class="iftar-timer" id="cd-buka">--:--:--</div>
+      <div class="iftar-sub" id="buka-sub">Maghrib pukul --:--</div>
+    </div>
+    <div class="iftar-card imsak-card">
+      <div class="iftar-label">🌙 Menuju Imsak</div>
+      <div class="iftar-timer" id="cd-imsak">--:--:--</div>
+      <div class="iftar-sub" id="imsak-sub">Imsak pukul --:--</div>
+    </div>
+  </div>
+
+  <p style="color:rgba(201,160,220,0.25);font-size:0.7rem;margin-top:28px;letter-spacing:1px;">Diperbarui otomatis setiap hari</p>
+</div>
+
+<!-- HIGHLIGHTS -->
+<section class="section" id="highlights">
+  <div class="section-header">
+    <h2 class="section-title">Program Spesial</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="highlights-grid">
+    <div class="highlight-card">
+      <div class="hcard-top" style="background:linear-gradient(135deg,#2d0070,#7B4FA6);">🕌</div>
+      <div class="hcard-body"><div class="hcard-title">Itikaf 10 Malam Terakhir</div><p class="hcard-text">Khususkan diri dalam ibadah dan dzikir. Tersedia tempat istirahat, makan, dan sesi terbimbing.</p><div class="hcard-date" style="color:#C9A0DC;">21–30 Ramadhan</div></div>
+    </div>
+    <div class="highlight-card">
+      <div class="hcard-top" style="background:linear-gradient(135deg,#003a6b,#4A90D9);">📖</div>
+      <div class="hcard-body"><div class="hcard-title">Khataman Al-Quran</div><p class="hcard-text">Bergabung dalam malam khatam bersama — malam penuh doa, syukur dan kebersamaan umat.</p><div class="hcard-date" style="color:#7EC8E3;">Setiap Malam Hari</div></div>
+    </div>
+    <div class="highlight-card">
+      <div class="hcard-top" style="background:linear-gradient(135deg,#1a0050,#9B4FD0);">🤲</div>
+      <div class="hcard-body"><div class="hcard-title">Bazaar & Penggalangan Dana</div><p class="hcard-text">Dukung pedagang lokal dan donasikan ke dana zakat kami. Semua hasil langsung ke keluarga dhuafa.</p><div class="hcard-date" style="color:#B088E0;">Akhir Pekan — Sabtu & Minggu</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-title">رمضان المبارك</div>
+  <p>Semoga bulan suci ini membawa kedamaian, ampunan dan keberkahan bagi kita semua.</p>
+  <p style="margin-top:12px;font-size:0.75rem;opacity:0.35;">Ramadhan 1447H</p>
+</footer>
+
+<script>
+// ═══════════════════════════════════════════
+// CITY DATABASE — semua kota di Indonesia
+// ═══════════════════════════════════════════
+const CITIES = [
+  // ACEH
+  {g:"Aceh",n:"Banda Aceh",lat:5.5483,lng:95.3238,tz:7},
+  {g:"Aceh",n:"Lhokseumawe",lat:5.1801,lng:97.1497,tz:7},
+  {g:"Aceh",n:"Langsa",lat:4.4683,lng:97.9683,tz:7},
+  {g:"Aceh",n:"Sabang",lat:5.8916,lng:95.3192,tz:7},
+  {g:"Aceh",n:"Meulaboh",lat:4.1363,lng:96.1283,tz:7},
+  {g:"Aceh",n:"Subulussalam",lat:2.6520,lng:98.0049,tz:7},
+  // SUMATERA UTARA
+  {g:"Sumatera Utara",n:"Medan",lat:3.5952,lng:98.6722,tz:7},
+  {g:"Sumatera Utara",n:"Binjai",lat:3.6003,lng:98.4854,tz:7},
+  {g:"Sumatera Utara",n:"Pematangsiantar",lat:2.9595,lng:99.0687,tz:7},
+  {g:"Sumatera Utara",n:"Tebing Tinggi",lat:3.3289,lng:99.1625,tz:7},
+  {g:"Sumatera Utara",n:"Tanjungbalai",lat:2.9666,lng:99.8004,tz:7},
+  {g:"Sumatera Utara",n:"Sibolga",lat:1.7427,lng:98.7792,tz:7},
+  {g:"Sumatera Utara",n:"Padangsidimpuan",lat:1.3787,lng:99.2721,tz:7},
+  {g:"Sumatera Utara",n:"Gunungsitoli",lat:1.2887,lng:97.5830,tz:7},
+  // SUMATERA BARAT
+  {g:"Sumatera Barat",n:"Padang",lat:-0.9471,lng:100.4172,tz:7},
+  {g:"Sumatera Barat",n:"Bukittinggi",lat:-0.3061,lng:100.3691,tz:7},
+  {g:"Sumatera Barat",n:"Payakumbuh",lat:-0.2269,lng:100.6294,tz:7},
+  {g:"Sumatera Barat",n:"Solok",lat:-0.7952,lng:100.6557,tz:7},
+  {g:"Sumatera Barat",n:"Sawahlunto",lat:-0.6832,lng:100.7777,tz:7},
+  {g:"Sumatera Barat",n:"Padang Panjang",lat:-0.4560,lng:100.4064,tz:7},
+  {g:"Sumatera Barat",n:"Pariaman",lat:-0.6233,lng:100.1169,tz:7},
+  // RIAU
+  {g:"Riau",n:"Pekanbaru",lat:0.5335,lng:101.4477,tz:7},
+  {g:"Riau",n:"Dumai",lat:1.6667,lng:101.4500,tz:7},
+  // KEPULAUAN RIAU
+  {g:"Kepulauan Riau",n:"Tanjungpinang",lat:0.9186,lng:104.4527,tz:7},
+  {g:"Kepulauan Riau",n:"Batam",lat:1.0456,lng:104.0305,tz:7},
+  // JAMBI
+  {g:"Jambi",n:"Jambi",lat:-1.6101,lng:103.6131,tz:7},
+  {g:"Jambi",n:"Sungai Penuh",lat:-2.0636,lng:101.3959,tz:7},
+  // SUMATERA SELATAN
+  {g:"Sumatera Selatan",n:"Palembang",lat:-2.9761,lng:104.7754,tz:7},
+  {g:"Sumatera Selatan",n:"Lubuklinggau",lat:-3.3000,lng:102.8667,tz:7},
+  {g:"Sumatera Selatan",n:"Prabumulih",lat:-3.4295,lng:104.2313,tz:7},
+  {g:"Sumatera Selatan",n:"Pagaralam",lat:-4.0167,lng:103.2500,tz:7},
+  // BENGKULU
+  {g:"Bengkulu",n:"Bengkulu",lat:-3.8004,lng:102.2655,tz:7},
+  // LAMPUNG
+  {g:"Lampung",n:"Bandar Lampung",lat:-5.4500,lng:105.2667,tz:7},
+  {g:"Lampung",n:"Metro",lat:-5.1127,lng:105.3068,tz:7},
+  // KEP. BANGKA BELITUNG
+  {g:"Bangka Belitung",n:"Pangkalpinang",lat:-2.1316,lng:106.1169,tz:7},
+  // DKI JAKARTA
+  {g:"DKI Jakarta",n:"Jakarta",lat:-6.2088,lng:106.8456,tz:7},
+  {g:"DKI Jakarta",n:"Jakarta Pusat",lat:-6.1865,lng:106.8342,tz:7},
+  {g:"DKI Jakarta",n:"Jakarta Utara",lat:-6.1214,lng:106.9000,tz:7},
+  {g:"DKI Jakarta",n:"Jakarta Barat",lat:-6.1684,lng:106.7637,tz:7},
+  {g:"DKI Jakarta",n:"Jakarta Selatan",lat:-6.2615,lng:106.8106,tz:7},
+  {g:"DKI Jakarta",n:"Jakarta Timur",lat:-6.2250,lng:106.9004,tz:7},
+  // JAWA BARAT
+  {g:"Jawa Barat",n:"Bandung",lat:-6.9175,lng:107.6191,tz:7},
+  {g:"Jawa Barat",n:"Bekasi",lat:-6.2349,lng:106.9896,tz:7},
+  {g:"Jawa Barat",n:"Depok",lat:-6.4025,lng:106.7942,tz:7},
+  {g:"Jawa Barat",n:"Bogor",lat:-6.5971,lng:106.8060,tz:7},
+  {g:"Jawa Barat",n:"Cimahi",lat:-6.8720,lng:107.5420,tz:7},
+  {g:"Jawa Barat",n:"Cirebon",lat:-6.7320,lng:108.5523,tz:7},
+  {g:"Jawa Barat",n:"Sukabumi",lat:-6.9277,lng:106.9299,tz:7},
+  {g:"Jawa Barat",n:"Tasikmalaya",lat:-7.3274,lng:108.2207,tz:7},
+  {g:"Jawa Barat",n:"Garut",lat:-7.2167,lng:107.9000,tz:7},
+  {g:"Jawa Barat",n:"Banjar",lat:-7.3667,lng:108.5333,tz:7},
+  // BANTEN
+  {g:"Banten",n:"Serang",lat:-6.1200,lng:106.1500,tz:7},
+  {g:"Banten",n:"Tangerang",lat:-6.1783,lng:106.6319,tz:7},
+  {g:"Banten",n:"Tangerang Selatan",lat:-6.2877,lng:106.7153,tz:7},
+  {g:"Banten",n:"Cilegon",lat:-6.0046,lng:106.0069,tz:7},
+  // DI YOGYAKARTA
+  {g:"D.I. Yogyakarta",n:"Yogyakarta",lat:-7.7956,lng:110.3695,tz:7},
+  // JAWA TENGAH
+  {g:"Jawa Tengah",n:"Semarang",lat:-6.9932,lng:110.4203,tz:7},
+  {g:"Jawa Tengah",n:"Solo",lat:-7.5755,lng:110.8243,tz:7},
+  {g:"Jawa Tengah",n:"Magelang",lat:-7.4797,lng:110.2177,tz:7},
+  {g:"Jawa Tengah",n:"Salatiga",lat:-7.3311,lng:110.5080,tz:7},
+  {g:"Jawa Tengah",n:"Pekalongan",lat:-6.8886,lng:109.6753,tz:7},
+  {g:"Jawa Tengah",n:"Tegal",lat:-6.8694,lng:109.1402,tz:7},
+  {g:"Jawa Tengah",n:"Purwokerto",lat:-7.4259,lng:109.2339,tz:7},
+  {g:"Jawa Tengah",n:"Cilacap",lat:-7.7300,lng:109.0119,tz:7},
+  {g:"Jawa Tengah",n:"Kudus",lat:-6.8048,lng:110.8362,tz:7},
+  {g:"Jawa Tengah",n:"Jepara",lat:-6.5878,lng:110.6678,tz:7},
+  // JAWA TIMUR
+  {g:"Jawa Timur",n:"Surabaya",lat:-7.2575,lng:112.7521,tz:7},
+  {g:"Jawa Timur",n:"Malang",lat:-7.9797,lng:112.6304,tz:7},
+  {g:"Jawa Timur",n:"Kediri",lat:-7.8167,lng:112.0167,tz:7},
+  {g:"Jawa Timur",n:"Madiun",lat:-7.6298,lng:111.5239,tz:7},
+  {g:"Jawa Timur",n:"Mojokerto",lat:-7.4700,lng:112.4300,tz:7},
+  {g:"Jawa Timur",n:"Pasuruan",lat:-7.6456,lng:112.9075,tz:7},
+  {g:"Jawa Timur",n:"Probolinggo",lat:-7.7543,lng:113.2159,tz:7},
+  {g:"Jawa Timur",n:"Blitar",lat:-8.0957,lng:112.1608,tz:7},
+  {g:"Jawa Timur",n:"Batu",lat:-7.8683,lng:112.5269,tz:7},
+  // BALI
+  {g:"Bali",n:"Denpasar",lat:-8.6705,lng:115.2126,tz:8},
+  {g:"Bali",n:"Singaraja",lat:-8.1120,lng:115.0882,tz:8},
+  {g:"Bali",n:"Tabanan",lat:-8.5353,lng:115.1254,tz:8},
+  // NTB
+  {g:"NTB",n:"Mataram",lat:-8.5833,lng:116.1167,tz:8},
+  {g:"NTB",n:"Bima",lat:-8.4534,lng:118.7176,tz:8},
+  // NTT
+  {g:"NTT",n:"Kupang",lat:-10.1718,lng:123.6075,tz:8},
+  {g:"NTT",n:"Ende",lat:-8.8386,lng:121.6619,tz:8},
+  {g:"NTT",n:"Maumere",lat:-8.6192,lng:122.2200,tz:8},
+  // KALIMANTAN BARAT
+  {g:"Kalimantan Barat",n:"Pontianak",lat:-0.0263,lng:109.3425,tz:7},
+  {g:"Kalimantan Barat",n:"Singkawang",lat:0.9010,lng:108.9763,tz:7},
+  // KALIMANTAN TENGAH
+  {g:"Kalimantan Tengah",n:"Palangkaraya",lat:-2.2161,lng:113.9135,tz:7},
+  // KALIMANTAN SELATAN
+  {g:"Kalimantan Selatan",n:"Banjarmasin",lat:-3.3186,lng:114.5944,tz:8},
+  {g:"Kalimantan Selatan",n:"Banjarbaru",lat:-3.4426,lng:114.8314,tz:8},
+  // KALIMANTAN TIMUR
+  {g:"Kalimantan Timur",n:"Samarinda",lat:-0.5022,lng:117.1536,tz:8},
+  {g:"Kalimantan Timur",n:"Balikpapan",lat:-1.2675,lng:116.8289,tz:8},
+  {g:"Kalimantan Timur",n:"Bontang",lat:0.1338,lng:117.4983,tz:8},
+  // KALIMANTAN UTARA
+  {g:"Kalimantan Utara",n:"Tarakan",lat:3.3000,lng:117.5833,tz:8},
+  // SULAWESI UTARA
+  {g:"Sulawesi Utara",n:"Manado",lat:1.4748,lng:124.8421,tz:8},
+  {g:"Sulawesi Utara",n:"Bitung",lat:1.4403,lng:125.1899,tz:8},
+  {g:"Sulawesi Utara",n:"Tomohon",lat:1.3240,lng:124.8360,tz:8},
+  {g:"Sulawesi Utara",n:"Kotamobagu",lat:0.7283,lng:124.3141,tz:8},
+  // GORONTALO
+  {g:"Gorontalo",n:"Gorontalo",lat:0.5412,lng:123.0595,tz:8},
+  // SULAWESI TENGAH
+  {g:"Sulawesi Tengah",n:"Palu",lat:-0.8917,lng:119.8707,tz:8},
+  // SULAWESI SELATAN
+  {g:"Sulawesi Selatan",n:"Makassar",lat:-5.1477,lng:119.4327,tz:8},
+  {g:"Sulawesi Selatan",n:"Parepare",lat:-4.0135,lng:119.6329,tz:8},
+  {g:"Sulawesi Selatan",n:"Palopo",lat:-2.9928,lng:120.1972,tz:8},
+  // SULAWESI TENGGARA
+  {g:"Sulawesi Tenggara",n:"Kendari",lat:-3.9450,lng:122.4989,tz:8},
+  {g:"Sulawesi Tenggara",n:"Baubau",lat:-5.4667,lng:122.6167,tz:8},
+  // SULAWESI BARAT
+  {g:"Sulawesi Barat",n:"Mamuju",lat:-2.6714,lng:118.8872,tz:8},
+  // MALUKU
+  {g:"Maluku",n:"Ambon",lat:-3.6954,lng:128.1814,tz:9},
+  {g:"Maluku",n:"Tual",lat:-5.6567,lng:132.7525,tz:9},
+  // MALUKU UTARA
+  {g:"Maluku Utara",n:"Ternate",lat:0.7895,lng:127.3800,tz:9},
+  {g:"Maluku Utara",n:"Tidore",lat:0.6897,lng:127.4019,tz:9},
+  {g:"Maluku Utara",n:"Sofifi",lat:0.7378,lng:127.5678,tz:9},
+  // PAPUA BARAT
+  {g:"Papua Barat",n:"Manokwari",lat:-0.8615,lng:134.0622,tz:9},
+  {g:"Papua Barat",n:"Sorong",lat:-0.8762,lng:131.2557,tz:9},
+  // PAPUA
+  {g:"Papua",n:"Jayapura",lat:-2.5337,lng:140.7181,tz:9},
+  {g:"Papua",n:"Merauke",lat:-8.4969,lng:140.3994,tz:9},
+  {g:"Papua",n:"Timika",lat:-4.5274,lng:136.8887,tz:9},
+];
+
+// ═══════════════════════════════════════════
+// CITY SEARCH UI
+// ═══════════════════════════════════════════
+let selectedCity = CITIES.find(c => c.n === "Jakarta");
+let dropdownOpen = false;
+
+function buildCityList(filter) {
+  const list = document.getElementById('city-list');
+  const q = (filter||'').toLowerCase().trim();
+  const filtered = q ? CITIES.filter(c =>
+    c.n.toLowerCase().includes(q) || c.g.toLowerCase().includes(q)
+  ) : CITIES;
+
+  if (!filtered.length) {
+    list.innerHTML = '<div class="no-result">Kota tidak ditemukan</div>';
+    return;
+  }
+
+  let html = '';
+  let lastGroup = null;
+  filtered.forEach(c => {
+    if (!q && c.g !== lastGroup) {
+      html += `<div class="city-group-label">${c.g}</div>`;
+      lastGroup = c.g;
+    }
+    const tzLabel = c.tz===7?'WIB':c.tz===8?'WITA':'WIT';
+    const isSel = selectedCity && selectedCity.n === c.n;
+    html += `<div class="city-option${isSel?' selected':''}" onclick="selectCity(${CITIES.indexOf(c)})">${c.n} <span style="font-size:0.75rem;opacity:0.5;">${tzLabel}</span></div>`;
+  });
+  list.innerHTML = html;
+}
+
+function filterCities(val) { buildCityList(val); }
+
+function toggleDropdown() {
+  const dd = document.getElementById('city-dropdown');
+  dropdownOpen = !dropdownOpen;
+  dd.style.display = dropdownOpen ? 'block' : 'none';
+  if (dropdownOpen) {
+    document.getElementById('city-search').value = '';
+    buildCityList('');
+    setTimeout(() => document.getElementById('city-search').focus(), 50);
+  }
+}
+
+function closeDropdown() {
+  document.getElementById('city-dropdown').style.display = 'none';
+  dropdownOpen = false;
+}
+
+document.addEventListener('click', function(e) {
+  const wrap = document.getElementById('city-wrap');
+  if (wrap && !wrap.contains(e.target)) closeDropdown();
+});
+
+function selectCity(idx) {
+  selectedCity = CITIES[idx];
+  document.getElementById('city-input').value = selectedCity.n + ' (' + (selectedCity.tz===7?'WIB':selectedCity.tz===8?'WITA':'WIT') + ')';
+  closeDropdown();
+  loadPrayerTimes();
+}
+
+// Init city input label
+document.getElementById('city-input').value = 'Jakarta (WIB)';
+buildCityList('');
+
+// ═══════════════════════════════════════════
+// DATE DISPLAY
+// ═══════════════════════════════════════════
+function renderDates() {
+  const now = new Date();
+  document.getElementById('date-display').textContent =
+    now.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+}
+renderDates();
+
+// ═══════════════════════════════════════════
+// PRAYER TIMES
+// ═══════════════════════════════════════════
+let prayerData = null;
+
+function timeStrToToday(timeStr) {
+  const [h,m] = timeStr.split(':').map(Number);
+  const now = new Date();
+  return new Date(now.getFullYear(), now.getMonth(), now.getDate(), h, m, 0);
+}
+
+function fmtCD(ms) {
+  if (ms <= 0) return '00:00:00';
+  const h = Math.floor(ms/3600000);
+  const m = Math.floor((ms%3600000)/60000);
+  const s = Math.floor((ms%60000)/1000);
+  return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}
+
+function updatePrayerCountdowns() {
+  if (!prayerData) return;
+  const now = new Date();
+  const maghrib = timeStrToToday(prayerData.Maghrib);
+  const imsak   = timeStrToToday(prayerData.Imsak);
+  const diffBuka  = maghrib - now;
+  const diffImsak = imsak - now;
+  document.getElementById('cd-buka').textContent  = diffBuka  > 0 ? fmtCD(diffBuka)  : 'Sudah Buka! 🌅';
+  document.getElementById('cd-imsak').textContent = diffImsak > 0 ? fmtCD(diffImsak) : 'Sudah Imsak 🌙';
+}
+
+function highlightActive(t) {
+  const keys = ['imsak','subuh','syuruq','dzuhur','ashar','maghrib','isya'];
+  const api  = ['Imsak','Fajr','Sunrise','Dhuhr','Asr','Maghrib','Isha'];
+  keys.forEach(k => document.getElementById('pc-'+k).classList.remove('active-prayer'));
+  const now = new Date();
+  let active = null;
+  for (let i = api.length-1; i >= 0; i--) {
+    if (now >= timeStrToToday(t[api[i]])) { active = keys[i]; break; }
+  }
+  if (active) document.getElementById('pc-'+active).classList.add('active-prayer');
+}
+
+async function loadPrayerTimes() {
+  if (!selectedCity) return;
+  document.getElementById('prayer-loading').style.display = 'block';
+  const now = new Date();
+  const d = now.getDate(), mo = now.getMonth()+1, y = now.getFullYear();
+  const tzStr = selectedCity.tz===7?'Asia/Jakarta':selectedCity.tz===8?'Asia/Makassar':'Asia/Jayapura';
+  try {
+    const url = `https://api.aladhan.com/v1/timings/${d}-${mo}-${y}?latitude=${selectedCity.lat}&longitude=${selectedCity.lng}&method=3&timezonestring=${encodeURIComponent(tzStr)}`;
+    const res  = await fetch(url);
+    const json = await res.json();
+    const t    = json.data.timings;
+    prayerData = t;
+    const tzLabel = selectedCity.tz===7?'WIB':selectedCity.tz===8?'WITA':'WIT';
+    const map = {imsak:'Imsak',subuh:'Fajr',syuruq:'Sunrise',dzuhur:'Dhuhr',ashar:'Asr',maghrib:'Maghrib',isya:'Isha'};
+    for (const [k,v] of Object.entries(map)) {
+      document.getElementById('pt-'+k).textContent = t[v] ? t[v].substring(0,5) : '--:--';
+    }
+    document.getElementById('buka-sub').textContent  = `Maghrib pukul ${t.Maghrib.substring(0,5)} ${tzLabel}`;
+    document.getElementById('imsak-sub').textContent = `Imsak pukul ${t.Imsak.substring(0,5)} ${tzLabel}`;
+    highlightActive(t);
+    updatePrayerCountdowns();
+    // Hijri date from API
+    const hd = json.data.date.hijri;
+    if (hd) {
+      // API Aladhan kadang +1 untuk timezone WIB, koreksi -1
+      const hijriDay = parseInt(hd.day) - 1;
+      document.getElementById('hijri-display').textContent = `🌙 ${hijriDay} ${hd.month.en} ${hd.year} H`;
+    }
+  } catch(e) {
+    document.getElementById('prayer-loading').textContent = 'Gagal memuat. Periksa koneksi internet.';
+  }
+  document.getElementById('prayer-loading').style.display = 'none';
+}
+
+loadPrayerTimes();
+
+// ═══════════════════════════════════════════
+// EID COUNTDOWN
+// ═══════════════════════════════════════════
+// Idul Fitri 1447H — 21 Maret 2026 (NU/Pemerintah)
+const eidDate = new Date('2026-03-21T00:00:00+07:00');
+function updateEid() {
+  let diff = eidDate - new Date();
+  if (diff < 0) diff = 0;
+  document.getElementById('cd-days').textContent  = String(Math.floor(diff/86400000)).padStart(2,'0');
+  document.getElementById('cd-hours').textContent = String(Math.floor((diff%86400000)/3600000)).padStart(2,'0');
+  document.getElementById('cd-mins').textContent  = String(Math.floor((diff%3600000)/60000)).padStart(2,'0');
+  document.getElementById('cd-secs').textContent  = String(Math.floor((diff%60000)/1000)).padStart(2,'0');
+}
+updateEid();
+setInterval(() => { updateEid(); updatePrayerCountdowns(); }, 1000);
+
+// ═══════════════════════════════════════════
+// SCHEDULE TABS
+// ═══════════════════════════════════════════
+function switchTab(btn, id) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.schedule-grid').forEach(g => g.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(id).classList.add('active');
+}
+</script>
+</body>
+</html>
